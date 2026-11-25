@@ -1,0 +1,896 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add New User - MediTrack</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #102b4e;
+            --navy-light: #174a7e;
+            --teal: #0d9488;
+            --teal-dark: #0f766e;
+            --background: #f3f6fb;
+            --text: #243247;
+            --muted: #718096;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: linear-gradient(110deg, var(--navy), var(--navy-light));
+            padding: 13px 0;
+            box-shadow: 0 4px 18px rgba(16, 43, 78, 0.14);
+        }
+
+        .navbar-brand {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: .4px;
+        }
+
+        .navbar-brand i {
+            color: #5eead4;
+        }
+
+        .navbar-nav .nav-link {
+            color: rgba(255,255,255,.85);
+            font-weight: 600;
+            margin: 0 5px;
+            padding: 9px 12px !important;
+            border-radius: 8px;
+            transition: .25s;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            background: rgba(255,255,255,.14);
+            color: #fff;
+        }
+
+        .back-btn {
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 7px 15px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .main-container {
+            max-width: 900px;
+            margin: 35px auto 50px;
+            padding: 0 18px;
+        }
+
+        .breadcrumb-area {
+            font-size: 14px;
+            margin-bottom: 20px;
+            color: var(--muted);
+        }
+
+        .breadcrumb-area a {
+            color: #55708f;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .breadcrumb-area a:hover {
+            color: var(--teal);
+        }
+
+        /* FORM CARD */
+
+        .form-card {
+            background: #fff;
+            border: 1px solid rgba(226,232,240,.8);
+            border-radius: 17px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(16,43,78,.07);
+            animation: slideUp .5s ease;
+        }
+
+        .form-header {
+            background: linear-gradient(115deg, #102b4e, #17618b);
+            color: white;
+            padding: 30px 34px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-header::after {
+            content: "";
+            position: absolute;
+            width: 190px;
+            height: 190px;
+            right: -55px;
+            top: -85px;
+            border: 25px solid rgba(255,255,255,.07);
+            border-radius: 50%;
+        }
+
+        .header-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 15px;
+            background: rgba(255,255,255,.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 31px;
+            color: #99f6e4;
+            flex-shrink: 0;
+        }
+
+        .form-header h3 {
+            font-weight: 800;
+            margin: 0 0 6px;
+            font-size: 25px;
+        }
+
+        .form-header p {
+            color: rgba(255,255,255,.8);
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .form-body {
+            padding: 32px 35px;
+        }
+
+        /* SECTION HEADINGS */
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--navy);
+            font-size: 17px;
+            font-weight: 800;
+            padding-bottom: 13px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-heading i {
+            color: var(--teal);
+            font-size: 20px;
+        }
+
+        /* FORM FIELDS */
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #34445a;
+            margin-bottom: 8px;
+        }
+
+        .form-control,
+        .form-select {
+            min-height: 47px;
+            border: 1px solid #d9e1ec;
+            border-radius: 9px;
+            font-size: 14px;
+            color: var(--text);
+            background-color: #fff;
+            transition: .2s;
+        }
+
+        .form-control::placeholder {
+            color: #a0aec0;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(13,148,136,.12);
+        }
+
+        .input-group .form-control {
+            border-radius: 9px 0 0 9px;
+        }
+
+        .input-group .btn {
+            border-radius: 0 9px 9px 0;
+            border-color: #d9e1ec;
+            color: #52647b;
+        }
+
+        .input-group .btn:hover {
+            background: #eaf7f5;
+            color: var(--teal-dark);
+        }
+
+        .help-text {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        /* DOCTOR SELECTION */
+
+        #doctorField {
+            padding: 18px;
+            background: #f0fdfa;
+            border: 1px solid #bcece4;
+            border-radius: 12px;
+            animation: slideUp .25s ease;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            font-weight: 700;
+            border-radius: 9px;
+            padding: 11px 21px;
+            font-size: 14px;
+            transition: .25s;
+        }
+
+        .btn-primary {
+            background: var(--teal);
+            border: none;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--teal-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 13px rgba(13,148,136,.2);
+        }
+
+        .btn-secondary {
+            background: #edf1f6;
+            border: 1px solid #dce4ed;
+            color: #43546b;
+        }
+
+        .btn-secondary:hover {
+            background: #dfe7f0;
+            color: var(--navy);
+        }
+
+        /* SECURITY NOTE */
+
+        .security-note {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            background: #f0fdfa;
+            border: 1px solid #c5eee6;
+            border-radius: 10px;
+            padding: 13px 15px;
+            color: #17665e;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .security-note i {
+            font-size: 18px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            color: #7b899b;
+            font-size: 12px;
+            padding: 25px 15px;
+            line-height: 1.8;
+        }
+
+        footer strong {
+            color: var(--navy);
+        }
+
+        /* ANIMATION */
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+            .main-container {
+                margin-top: 25px;
+            }
+
+            .form-header {
+                padding: 25px 22px;
+            }
+
+            .form-body {
+                padding: 25px 22px;
+            }
+
+            .navbar-nav {
+                padding-top: 12px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-icon {
+                width: 52px;
+                height: 52px;
+                font-size: 25px;
+            }
+
+            .form-header h3 {
+                font-size: 21px;
+            }
+
+            .form-body {
+                padding: 21px 17px;
+            }
+
+            .form-header {
+                padding: 23px 18px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid px-4">
+
+        <a class="navbar-brand" href="/">
+            <i class="bi bi-hospital-fill"></i> MediTrack
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="/users">
+                        <i class="bi bi-people"></i> Users
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/patients">
+                        <i class="bi bi-person"></i> Patients
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/doctors">
+                        <i class="bi bi-person-badge"></i> Doctors
+                    </a>
+                </li>
+
+                <li class="nav-item ms-lg-3">
+                    <button type="button"
+                            class="btn btn-outline-light btn-sm back-btn"
+                            onclick="goBack()">
+                        <i class="bi bi-arrow-left"></i> Back
+                    </button>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="main-container">
+
+    <!-- BREADCRUMB -->
+
+    <div class="breadcrumb-area">
+
+        <a href="/">
+            <i class="bi bi-house"></i> Dashboard
+        </a>
+
+        <span class="mx-2">/</span>
+
+        <a href="/users">Users</a>
+
+        <span class="mx-2">/</span>
+
+        <span class="text-primary fw-semibold">Add New User</span>
+
+    </div>
+
+
+    <!-- FORM CARD -->
+
+    <div class="form-card">
+
+        <!-- HEADER -->
+
+        <div class="form-header">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <div class="header-icon">
+                    <i class="bi bi-person-plus-fill"></i>
+                </div>
+
+                <div>
+                    <h3>Add New User</h3>
+                    <p>Create a new account for the MediTrack system.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FORM BODY -->
+
+        <div class="form-body">
+
+            <!-- FLASH MESSAGES -->
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible fade show"
+                             role="alert">
+
+                            {{ message }}
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="alert"
+                                    aria-label="Close">
+                            </button>
+
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+
+            <form method="POST" action="{{ url_for('add_user') }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+
+                <!-- PERSONAL INFORMATION -->
+
+                <h5 class="section-heading">
+                    <i class="bi bi-person-lines-fill"></i>
+                    Personal Information
+                </h5>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label for="full_name" class="form-label">
+                            Full Name *
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="full_name"
+                               name="full_name"
+                               placeholder="Enter full name"
+                               required
+                               maxlength="100"
+                               autocomplete="name"
+                               value="{{ request.form.get('full_name', '') }}">
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label for="username" class="form-label">
+                            Username *
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="username"
+                               name="username"
+                               placeholder="Choose a username"
+                               required
+                               maxlength="50"
+                               autocomplete="username"
+                               value="{{ request.form.get('username', '') }}">
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label for="email" class="form-label">
+                            Email Address
+                        </label>
+
+                        <input type="email"
+                               class="form-control"
+                               id="email"
+                               name="email"
+                               placeholder="example@email.com"
+                               maxlength="100"
+                               autocomplete="email"
+                               value="{{ request.form.get('email', '') }}">
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label for="role" class="form-label">
+                            User Role *
+                        </label>
+
+                        <select class="form-select"
+                                id="role"
+                                name="role"
+                                required
+                                onchange="toggleDoctorField()">
+
+                            <option value="">Select User Role</option>
+
+                            <option value="ADMIN"
+                                {% if request.form.get('role') == 'ADMIN' %}selected{% endif %}>
+                                Administrator
+                            </option>
+
+                            <option value="RECEPTIONIST"
+                                {% if request.form.get('role') == 'RECEPTIONIST' %}selected{% endif %}>
+                                Receptionist
+                            </option>
+
+                            <option value="DOCTOR"
+                                {% if request.form.get('role') == 'DOCTOR' %}selected{% endif %}>
+                                Doctor
+                            </option>
+
+                            <option value="PHARMACIST"
+                                {% if request.form.get('role') == 'PHARMACIST' %}selected{% endif %}>
+                                Pharmacist
+                            </option>
+
+                            <option value="ACCOUNTANT"
+                                {% if request.form.get('role') == 'ACCOUNTANT' %}selected{% endif %}>
+                                Accountant
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DOCTOR SELECTION -->
+
+                <div class="mb-4"
+                     id="doctorField"
+                     style="display: none;">
+
+                    <label for="doctor_id" class="form-label">
+                        <i class="bi bi-person-badge text-success"></i>
+                        Link Doctor Account
+                    </label>
+
+                    <select class="form-select"
+                            name="doctor_id"
+                            id="doctor_id">
+
+                        <option value="">Select Doctor</option>
+
+                        {% for doctor in doctors %}
+
+                            <option value="{{ doctor[0] }}"
+                                {% if request.form.get('doctor_id', '')|string == doctor[0]|string %}selected{% endif %}>
+
+                                {{ doctor[1] }} {{ doctor[2] }}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <div class="help-text">
+                        Select the doctor record associated with this account.
+                    </div>
+
+                </div>
+
+
+                <!-- ACCOUNT SECURITY -->
+
+                <h5 class="section-heading mt-4">
+
+                    <i class="bi bi-shield-lock-fill"></i>
+                    Account Security
+
+                </h5>
+
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label for="password" class="form-label">
+                            Password *
+                        </label>
+
+                        <div class="input-group">
+
+                            <input type="password"
+                                   class="form-control"
+                                   id="password"
+                                   name="password"
+                                   placeholder="Create password"
+                                   required
+                                   minlength="8"
+                                   autocomplete="new-password">
+
+                            <button class="btn btn-outline-secondary"
+                                    type="button"
+                                    onclick="togglePassword('password')"
+                                    aria-label="Show or hide password">
+
+                                <i class="bi bi-eye" id="passwordIcon"></i>
+
+                            </button>
+
+                        </div>
+
+                        <div class="help-text">
+                            Password must contain at least 8 characters.
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label for="confirm_password" class="form-label">
+                            Confirm Password *
+                        </label>
+
+                        <div class="input-group">
+
+                            <input type="password"
+                                   class="form-control"
+                                   id="confirm_password"
+                                   name="confirm_password"
+                                   placeholder="Confirm password"
+                                   required
+                                   minlength="8"
+                                   autocomplete="new-password">
+
+                            <button class="btn btn-outline-secondary"
+                                    type="button"
+                                    onclick="togglePassword('confirm_password')"
+                                    aria-label="Show or hide confirm password">
+
+                                <i class="bi bi-eye"
+                                   id="confirm_passwordIcon"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SECURITY INFORMATION -->
+
+                <div class="security-note">
+
+                    <i class="bi bi-shield-check"></i>
+
+                    <div>
+                        <strong>Account Security</strong><br>
+                        Create a strong password and keep account credentials
+                        private. Access to system features depends on the
+                        assigned user role.
+                    </div>
+
+                </div>
+
+
+                <!-- FORM BUTTONS -->
+
+                <hr class="my-4">
+
+                <div class="d-flex flex-wrap justify-content-between gap-2">
+
+                    <a href="{{ url_for('users') }}"
+                       class="btn btn-secondary">
+
+                        <i class="bi bi-x-circle"></i>
+                        Cancel
+
+                    </a>
+
+
+                    <button type="submit" class="btn btn-primary">
+
+                        <i class="bi bi-person-check-fill"></i>
+                        Create User Account
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div>
+        <strong>MediTrack</strong> - Hospital Management System
+    </div>
+
+    <div>
+        Developed by Nisar Ahmad | CUI Sahiwal Campus
+    </div>
+
+    <div class="mt-1">
+        © 2026 MediTrack. All Rights Reserved.
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+    function goBack() {
+
+        if (
+            document.referrer &&
+            new URL(document.referrer).origin === window.location.origin
+        ) {
+            window.history.back();
+        } else {
+            window.location.href = "/";
+        }
+
+    }
+
+
+    function toggleDoctorField() {
+
+        const role = document.getElementById("role").value;
+
+        const doctorField = document.getElementById("doctorField");
+
+        const doctorSelect = document.getElementById("doctor_id");
+
+
+        if (role === "DOCTOR") {
+
+            doctorField.style.display = "block";
+
+        } else {
+
+            doctorField.style.display = "none";
+
+            doctorSelect.value = "";
+
+        }
+
+    }
+
+
+    function togglePassword(fieldId) {
+
+        const passwordInput = document.getElementById(fieldId);
+
+        const icon = document.getElementById(fieldId + "Icon");
+
+
+        if (passwordInput.type === "password") {
+
+            passwordInput.type = "text";
+
+            icon.classList.remove("bi-eye");
+
+            icon.classList.add("bi-eye-slash");
+
+        } else {
+
+            passwordInput.type = "password";
+
+            icon.classList.remove("bi-eye-slash");
+
+            icon.classList.add("bi-eye");
+
+        }
+
+    }
+
+
+    document.addEventListener("DOMContentLoaded", function() {
+
+        toggleDoctorField();
+
+    });
+
+</script>
+
+</body>
+</html>
+```

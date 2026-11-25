@@ -1,0 +1,725 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Admission - MediTrack</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #102a43;
+            --blue: #176b87;
+            --teal: #159a9c;
+            --background: #f3f6fb;
+            --text: #243247;
+            --muted: #718096;
+            --border: #e2eaf2;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: linear-gradient(110deg, var(--navy), var(--blue));
+            box-shadow: 0 4px 18px rgba(16, 42, 67, .15);
+        }
+
+        .navbar-brand {
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .page-wrap {
+            padding-top: 32px;
+            padding-bottom: 35px;
+            animation: fadeUp .5s ease both;
+        }
+
+        .page-title {
+            color: var(--navy);
+            font-weight: 800;
+        }
+
+        .page-subtitle {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .section-label {
+            color: var(--teal);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+        }
+
+        .main-card {
+            background: #fff;
+            border: 1px solid rgba(226, 234, 242, .8);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 7px 24px rgba(16, 42, 67, .055);
+            margin-bottom: 24px;
+        }
+
+        .card-heading {
+            background: linear-gradient(110deg, var(--navy), var(--blue));
+            color: #fff;
+            padding: 18px 22px;
+        }
+
+        .card-heading h5 {
+            font-weight: 750;
+            margin: 0;
+        }
+
+        .form-label {
+            color: #334e68;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1px solid #dce5ee;
+            border-radius: 9px;
+            padding: 10px 12px;
+            font-size: 13px;
+            color: var(--text);
+            transition: .2s ease;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(21, 154, 156, .12);
+        }
+
+        .btn {
+            border-radius: 9px;
+            font-weight: 650;
+            font-size: 12px;
+            padding: 8px 12px;
+            transition: .2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, .10);
+        }
+
+        .btn-primary {
+            background: var(--blue);
+            border-color: var(--blue);
+        }
+
+        .btn-primary:hover {
+            background: var(--navy);
+            border-color: var(--navy);
+        }
+
+        .stat-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 19px;
+            height: 100%;
+            box-shadow: 0 5px 18px rgba(16, 42, 67, .045);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            font-size: 23px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .stat-number {
+            color: var(--navy);
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .search-card {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 5px 18px rgba(16, 42, 67, .04);
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background: #edf4fa;
+            color: #244c75;
+            font-size: 11px;
+            font-weight: 750;
+            text-transform: uppercase;
+            letter-spacing: .3px;
+            white-space: nowrap;
+            padding: 14px 10px;
+            border-bottom: 1px solid #dce7f1;
+        }
+
+        .table td {
+            color: #40556c;
+            font-size: 12px;
+            padding: 12px 10px;
+            vertical-align: middle;
+        }
+
+        .table tbody tr:hover {
+            background: #f1f8fb;
+        }
+
+        .alert {
+            border: 0;
+            border-radius: 11px;
+            font-size: 14px;
+        }
+
+        .empty-state {
+            padding: 42px 15px !important;
+            color: var(--muted);
+        }
+
+        .info-note {
+            background: #edf7fb;
+            color: #315c75;
+            border: 1px solid #d6ebf4;
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-size: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px 10px;
+            color: #8492a6;
+            font-size: 12px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-wrap {
+                padding-top: 22px;
+            }
+
+            .container-fluid {
+                padding-left: 14px !important;
+                padding-right: 14px !important;
+            }
+
+            .page-title {
+                font-size: 24px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark topbar">
+    <div class="container-fluid px-4">
+
+        <a class="navbar-brand" href="/">
+            <i class="bi bi-hospital me-2"></i>MediTrack
+        </a>
+
+        <div class="d-flex flex-wrap gap-2 mt-2 mt-lg-0">
+            <a href="/" class="btn btn-outline-light btn-sm">Dashboard</a>
+            <a href="/patients" class="btn btn-outline-light btn-sm">Patients</a>
+            <a href="/doctors" class="btn btn-outline-light btn-sm">Doctors</a>
+            <a href="/appointments" class="btn btn-outline-light btn-sm">Appointments</a>
+            <a href="/visits" class="btn btn-outline-light btn-sm">Visits</a>
+            <a href="/prescriptions" class="btn btn-outline-light btn-sm">Prescriptions</a>
+            <a href="/medicines" class="btn btn-outline-light btn-sm">Medicines</a>
+            <a href="/wards" class="btn btn-outline-light btn-sm">Wards</a>
+            <a href="/admissions" class="btn btn-warning btn-sm fw-semibold">Admissions</a>
+        </div>
+
+    </div>
+</nav>
+
+<div class="container-fluid px-4 page-wrap">
+
+    <!-- PAGE HEADER -->
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <div class="section-label mb-2">
+                <i class="bi bi-clipboard2-pulse me-1"></i>Inpatient Services
+            </div>
+
+            <h2 class="page-title mb-1">
+                <i class="bi bi-hospital me-2"></i>Patient Admission & Discharge
+            </h2>
+
+            <p class="page-subtitle mb-0">
+                Manage patient admissions, bed allocation and discharge records.
+            </p>
+        </div>
+
+        <button type="button" class="btn btn-outline-secondary" onclick="goBack()">
+            <i class="bi bi-arrow-left me-1"></i>Go Back
+        </button>
+
+    </div>
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- ADMISSION STATISTICS -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stat-label">Total Admissions</div>
+                        <div class="stat-number">{{ admission_statistics[0] }}</div>
+                    </div>
+                    <div class="stat-icon bg-primary-subtle text-primary">
+                        <i class="bi bi-clipboard2-pulse"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stat-label">Currently Admitted</div>
+                        <div class="stat-number text-success">{{ admission_statistics[1] }}</div>
+                    </div>
+                    <div class="stat-icon bg-success-subtle text-success">
+                        <i class="bi bi-person-check"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stat-label">Discharged</div>
+                        <div class="stat-number text-primary">{{ admission_statistics[2] }}</div>
+                    </div>
+                    <div class="stat-icon bg-info-subtle text-info">
+                        <i class="bi bi-box-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stat-label">Cancelled Admissions</div>
+                        <div class="stat-number text-danger">{{ admission_statistics[3] }}</div>
+                    </div>
+                    <div class="stat-icon bg-danger-subtle text-danger">
+                        <i class="bi bi-x-circle"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- NEW ADMISSION FORM -->
+
+    <div class="main-card">
+
+        <div class="card-heading">
+            <h5>
+                <i class="bi bi-person-plus me-2"></i>Register New Admission
+            </h5>
+            <small class="text-white-50">
+                Select a patient and assign an available hospital bed.
+            </small>
+        </div>
+
+        <div class="card-body p-4">
+
+            {% if available_beds %}
+
+                <form method="POST" action="/admissions/add">
+
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">Select Patient *</label>
+
+                            <select name="patient_id" class="form-select" required>
+
+                                <option value="">Choose Patient</option>
+
+                                {% for patient in active_patients %}
+                                    <option value="{{ patient[0] }}">
+                                        {{ patient[1] }} {{ patient[2] }} (ID: {{ patient[0] }})
+                                    </option>
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">Select Available Bed *</label>
+
+                            <select name="bed_id" class="form-select" required>
+
+                                <option value="">Choose Available Bed</option>
+
+                                {% for bed in available_beds %}
+                                    <option value="{{ bed[0] }}">
+                                        {{ bed[1] }} - {{ bed[2] }} - {{ bed[3] }}
+                                    </option>
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-12">
+
+                            <label class="form-label">Admission Reason *</label>
+
+                            <textarea name="admission_reason"
+                                      class="form-control"
+                                      rows="3"
+                                      required
+                                      placeholder="Enter the reason for patient admission"></textarea>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-primary mt-4 px-4">
+                        <i class="bi bi-clipboard2-plus me-2"></i>Register Admission
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <div class="alert alert-warning mb-0">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    <strong>No available beds.</strong>
+                    Please register a bed or make an existing bed available before creating a new admission.
+                </div>
+
+            {% endif %}
+
+            {% if not active_patients %}
+                <div class="info-note mt-3">
+                    <i class="bi bi-info-circle me-2"></i>
+                    No active patients are currently available for selection.
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- SEARCH AND FILTER -->
+
+    <div class="search-card mb-4">
+
+        <div class="card-body p-4">
+
+            <h6 class="fw-bold mb-3" style="color:#176b87;">
+                <i class="bi bi-search me-2"></i>Search Admission Records
+            </h6>
+
+            <form method="GET" action="/admissions">
+
+                <div class="row g-2">
+
+                    <div class="col-md-6">
+
+                        <input type="text"
+                               name="search"
+                               class="form-control"
+                               value="{{ search }}"
+                               placeholder="Search by patient name or admission details">
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <select name="status_filter" class="form-select">
+
+                            <option value="" {% if not status_filter %}selected{% endif %}>
+                                All Admission Statuses
+                            </option>
+
+                            <option value="ADMITTED"
+                                {% if status_filter == 'ADMITTED' %}selected{% endif %}>
+                                Admitted
+                            </option>
+
+                            <option value="DISCHARGED"
+                                {% if status_filter == 'DISCHARGED' %}selected{% endif %}>
+                                Discharged
+                            </option>
+
+                            <option value="CANCELLED"
+                                {% if status_filter == 'CANCELLED' %}selected{% endif %}>
+                                Cancelled
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-3 d-flex gap-2">
+
+                        <button type="submit" class="btn btn-primary flex-grow-1">
+                            <i class="bi bi-search me-1"></i>Apply
+                        </button>
+
+                        <a href="/admissions" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- ADMISSION RECORDS -->
+
+    <div class="main-card">
+
+        <div class="card-heading d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+            <h5>
+                <i class="bi bi-journal-medical me-2"></i>Admission Records
+            </h5>
+
+            <span class="badge bg-light text-primary px-3 py-2">
+                Patient Admission Directory
+            </span>
+
+        </div>
+
+        <div class="card-body p-3">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Admission ID</th>
+                            <th>Patient</th>
+                            <th>Ward</th>
+                            <th>Bed</th>
+                            <th>Admission Date</th>
+                            <th>Discharge Date</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Discharge Notes</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for admission in admissions %}
+
+                        <tr>
+
+                            <td class="fw-bold">#{{ admission[0] }}</td>
+
+                            <td>
+                                <div class="fw-semibold" style="color:#102a43;">
+                                    {{ admission[1] }} {{ admission[2] }}
+                                </div>
+                            </td>
+
+                            <td>{{ admission[3] }}</td>
+
+                            <td>{{ admission[4] }}</td>
+
+                            <td>{{ admission[5] if admission[5] else '—' }}</td>
+
+                            <td>{{ admission[6] if admission[6] else '—' }}</td>
+
+                            <td style="min-width:150px;">
+                                {{ admission[7] if admission[7] else '—' }}
+                            </td>
+
+                            <td>
+
+                                {% if admission[8] == 'ADMITTED' %}
+
+                                    <span class="badge bg-success">
+                                        <i class="bi bi-person-check me-1"></i>Admitted
+                                    </span>
+
+                                {% elif admission[8] == 'DISCHARGED' %}
+
+                                    <span class="badge bg-primary">
+                                        <i class="bi bi-box-arrow-right me-1"></i>Discharged
+                                    </span>
+
+                                {% elif admission[8] == 'CANCELLED' %}
+
+                                    <span class="badge bg-danger">
+                                        Cancelled
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-secondary">
+                                        {{ admission[8] }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td style="min-width:160px;">
+                                {{ admission[11] if admission[11] else '—' }}
+                            </td>
+
+                            <td style="min-width:190px;">
+
+                                {% if admission[8] == 'ADMITTED' %}
+
+                                    <form method="POST"
+                                          action="/admissions/discharge/{{ admission[0] }}"
+                                          onsubmit="return confirmDischarge();">
+
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                        <textarea name="discharge_notes"
+                                                  class="form-control form-control-sm mb-2"
+                                                  rows="2"
+                                                  placeholder="Discharge notes"></textarea>
+
+                                        <button type="submit" class="btn btn-success btn-sm w-100">
+                                            <i class="bi bi-box-arrow-right me-1"></i>Discharge Patient
+                                        </button>
+
+                                    </form>
+
+                                {% else %}
+
+                                    <span class="text-muted small">
+                                        No action available
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="10" class="text-center empty-state">
+                                <i class="bi bi-clipboard2-x fs-2 d-block mb-2"></i>
+                                No admission records found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    MediTrack Hospital Management System | Nisar Ahmad | CUI Sahiwal Campus
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    function goBack() {
+        if (window.history.length > 1) {
+            window.history.back();
+        } else {
+            window.location.href = "/";
+        }
+    }
+
+    function confirmDischarge() {
+        return confirm("Are you sure you want to discharge this patient?");
+    }
+</script>
+
+</body>
+</html>

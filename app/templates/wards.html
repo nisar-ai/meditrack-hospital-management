@@ -1,0 +1,795 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ward and Bed Management - MediTrack</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #102a43;
+            --blue: #176b87;
+            --teal: #159a9c;
+            --background: #f3f6fb;
+            --text: #243247;
+            --muted: #718096;
+            --border: #e2eaf2;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: linear-gradient(110deg, var(--navy), var(--blue));
+            box-shadow: 0 4px 18px rgba(16, 42, 67, .15);
+        }
+
+        .navbar-brand {
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .page-wrap {
+            padding-top: 32px;
+            padding-bottom: 35px;
+            animation: fadeUp .5s ease both;
+        }
+
+        .page-title {
+            color: var(--navy);
+            font-weight: 800;
+        }
+
+        .page-subtitle {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .section-label {
+            color: var(--teal);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+        }
+
+        .main-card {
+            background: #fff;
+            border: 1px solid rgba(226, 234, 242, .8);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 7px 24px rgba(16, 42, 67, .055);
+            margin-bottom: 24px;
+        }
+
+        .card-heading {
+            background: linear-gradient(110deg, var(--navy), var(--blue));
+            color: #fff;
+            padding: 18px 22px;
+        }
+
+        .card-heading h5 {
+            font-weight: 750;
+            margin: 0;
+        }
+
+        .form-label {
+            color: #334e68;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1px solid #dce5ee;
+            border-radius: 9px;
+            padding: 10px 12px;
+            font-size: 13px;
+            color: var(--text);
+            transition: .2s ease;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(21, 154, 156, .12);
+        }
+
+        .btn {
+            border-radius: 9px;
+            font-weight: 650;
+            font-size: 12px;
+            padding: 8px 12px;
+            transition: .2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, .10);
+        }
+
+        .btn-primary {
+            background: var(--blue);
+            border-color: var(--blue);
+        }
+
+        .btn-primary:hover {
+            background: var(--navy);
+            border-color: var(--navy);
+        }
+
+        .stat-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 19px;
+            height: 100%;
+            box-shadow: 0 5px 18px rgba(16, 42, 67, .045);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            font-size: 23px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .stat-number {
+            color: var(--navy);
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .search-card {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 5px 18px rgba(16, 42, 67, .04);
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background: #edf4fa;
+            color: #244c75;
+            font-size: 11px;
+            font-weight: 750;
+            text-transform: uppercase;
+            letter-spacing: .3px;
+            white-space: nowrap;
+            padding: 14px 10px;
+            border-bottom: 1px solid #dce7f1;
+        }
+
+        .table td {
+            color: #40556c;
+            font-size: 12px;
+            padding: 12px 10px;
+            vertical-align: middle;
+        }
+
+        .table tbody tr:hover {
+            background: #f1f8fb;
+        }
+
+        .alert {
+            border: 0;
+            border-radius: 11px;
+            font-size: 14px;
+        }
+
+        .empty-state {
+            padding: 40px 15px !important;
+            color: var(--muted);
+        }
+
+        .info-note {
+            background: #edf7fb;
+            color: #315c75;
+            border: 1px solid #d6ebf4;
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-size: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px 10px;
+            color: #8492a6;
+            font-size: 12px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-wrap {
+                padding-top: 22px;
+            }
+
+            .container-fluid {
+                padding-left: 14px !important;
+                padding-right: 14px !important;
+            }
+
+            .page-title {
+                font-size: 24px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark topbar">
+    <div class="container-fluid px-4">
+
+        <a class="navbar-brand" href="/">
+            <i class="bi bi-hospital me-2"></i>MediTrack
+        </a>
+
+        <div class="d-flex flex-wrap gap-2 mt-2 mt-lg-0">
+            <a href="/" class="btn btn-outline-light btn-sm">Dashboard</a>
+            <a href="/patients" class="btn btn-outline-light btn-sm">Patients</a>
+            <a href="/doctors" class="btn btn-outline-light btn-sm">Doctors</a>
+            <a href="/appointments" class="btn btn-outline-light btn-sm">Appointments</a>
+            <a href="/visits" class="btn btn-outline-light btn-sm">Visits</a>
+            <a href="/prescriptions" class="btn btn-outline-light btn-sm">Prescriptions</a>
+            <a href="/medicines" class="btn btn-outline-light btn-sm">Medicines</a>
+            <a href="/wards" class="btn btn-warning btn-sm fw-semibold">Wards & Beds</a>
+        </div>
+
+    </div>
+</nav>
+
+<div class="container-fluid px-4 page-wrap">
+
+    <!-- PAGE HEADER -->
+
+    <div class="mb-4">
+
+        <div class="section-label mb-2">
+            <i class="bi bi-building me-1"></i>Hospital Infrastructure
+        </div>
+
+        <h2 class="page-title mb-1">
+            <i class="bi bi-hospital me-2"></i>Ward and Bed Management
+        </h2>
+
+        <p class="page-subtitle mb-0">
+            Manage hospital wards, register beds and monitor bed availability.
+        </p>
+
+    </div>
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- BED STATISTICS -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stat-label">Total Beds</div>
+                        <div class="stat-number">{{ bed_statistics[0] }}</div>
+                    </div>
+                    <div class="stat-icon bg-primary-subtle text-primary">
+                        <i class="bi bi-grid-3x3-gap"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stat-label">Available Beds</div>
+                        <div class="stat-number text-success">{{ bed_statistics[1] }}</div>
+                    </div>
+                    <div class="stat-icon bg-success-subtle text-success">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stat-label">Occupied Beds</div>
+                        <div class="stat-number text-danger">{{ bed_statistics[2] }}</div>
+                    </div>
+                    <div class="stat-icon bg-danger-subtle text-danger">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stat-label">Maintenance Beds</div>
+                        <div class="stat-number text-warning">{{ bed_statistics[3] }}</div>
+                    </div>
+                    <div class="stat-icon bg-warning-subtle text-warning">
+                        <i class="bi bi-tools"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ADD WARD -->
+
+    <div class="main-card">
+
+        <div class="card-heading">
+            <h5>
+                <i class="bi bi-building-add me-2"></i>Register New Ward
+            </h5>
+            <small class="text-white-50">
+                Create a ward in the hospital.
+            </small>
+        </div>
+
+        <div class="card-body p-4">
+
+            <form method="POST" action="/wards/add">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <label class="form-label">Ward Name *</label>
+                        <input type="text" name="ward_name"
+                               class="form-control" required
+                               placeholder="e.g. General Ward A">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Ward Type *</label>
+
+                        <select name="ward_type" class="form-select" required>
+                            <option value="">Select Ward Type</option>
+                            <option value="GENERAL">General</option>
+                            <option value="ICU">ICU</option>
+                            <option value="EMERGENCY">Emergency</option>
+                            <option value="PRIVATE">Private</option>
+                            <option value="PEDIATRIC">Pediatric</option>
+                            <option value="MATERNITY">Maternity</option>
+                            <option value="SURGICAL">Surgical</option>
+                            <option value="OTHER">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Floor Number *</label>
+                        <input type="number" name="floor_no"
+                               class="form-control" required
+                               placeholder="Enter floor number">
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary mt-4 px-4">
+                    <i class="bi bi-plus-circle me-2"></i>Register Ward
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- ADD BED -->
+
+    <div class="main-card">
+
+        <div class="card-heading">
+            <h5>
+                <i class="bi bi-hospital me-2"></i>Register New Bed
+            </h5>
+            <small class="text-white-50">
+                Assign a new bed to an existing ward.
+            </small>
+        </div>
+
+        <div class="card-body p-4">
+
+            <form method="POST" action="/beds/add">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <label class="form-label">Select Ward *</label>
+
+                        <select name="ward_id" class="form-select" required>
+                            <option value="">Choose Ward</option>
+
+                            {% for ward in active_wards %}
+                                <option value="{{ ward[0] }}">
+                                    {{ ward[1] }} - {{ ward[2] }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Bed Number *</label>
+                        <input type="text" name="bed_number"
+                               class="form-control" required
+                               placeholder="e.g. A-101">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Bed Type *</label>
+
+                        <select name="bed_type" class="form-select" required>
+                            <option value="">Select Bed Type</option>
+                            <option value="STANDARD">Standard</option>
+                            <option value="ELECTRIC">Electric</option>
+                            <option value="ICU">ICU</option>
+                            <option value="PRIVATE">Private</option>
+                            <option value="PEDIATRIC">Pediatric</option>
+                            <option value="OTHER">Other</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="info-note mt-3">
+                    <i class="bi bi-info-circle me-2"></i>
+                    New beds are registered under the selected ward. Their initial availability is controlled by your backend.
+                </div>
+
+                <button type="submit" class="btn btn-primary mt-3 px-4">
+                    <i class="bi bi-plus-circle me-2"></i>Register Bed
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- SEARCH WARDS -->
+
+    <div class="search-card mb-4">
+
+        <div class="card-body p-4">
+
+            <h6 class="fw-bold mb-3" style="color:#176b87;">
+                <i class="bi bi-search me-2"></i>Search Wards
+            </h6>
+
+            <form method="GET" action="/wards">
+
+                <div class="row g-2">
+
+                    <div class="col-md-9">
+                        <input type="text" name="search"
+                               class="form-control"
+                               value="{{ search }}"
+                               placeholder="Search by ward name or type">
+                    </div>
+
+                    <div class="col-md-3 d-flex gap-2">
+                        <button type="submit" class="btn btn-primary flex-grow-1">
+                            <i class="bi bi-search me-1"></i>Search
+                        </button>
+
+                        <a href="/wards" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                        </a>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- WARD DIRECTORY -->
+
+    <div class="main-card">
+
+        <div class="card-heading d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <h5>
+                <i class="bi bi-buildings me-2"></i>Hospital Ward Directory
+            </h5>
+
+            <span class="badge bg-light text-primary px-3 py-2">
+                Ward Overview
+            </span>
+        </div>
+
+        <div class="card-body p-3">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Ward ID</th>
+                            <th>Ward Name</th>
+                            <th>Type</th>
+                            <th>Floor</th>
+                            <th>Capacity</th>
+                            <th>Status</th>
+                            <th>Registered Beds</th>
+                            <th>Available</th>
+                            <th>Occupied</th>
+                            <th>Maintenance</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for ward in wards %}
+
+                        <tr>
+
+                            <td class="fw-bold">#{{ ward[0] }}</td>
+
+                            <td class="fw-bold" style="color:#102a43;">
+                                {{ ward[1] }}
+                            </td>
+
+                            <td>{{ ward[2] }}</td>
+
+                            <td>{{ ward[3] }}</td>
+
+                            <td>{{ ward[4] }}</td>
+
+                            <td>
+                                {% if ward[5] == 'ACTIVE' %}
+                                    <span class="badge bg-success">Active</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">{{ ward[5] }}</span>
+                                {% endif %}
+                            </td>
+
+                            <td>{{ ward[6] }}</td>
+
+                            <td>
+                                <span class="badge bg-success">{{ ward[7] }}</span>
+                            </td>
+
+                            <td>
+                                <span class="badge bg-danger">{{ ward[8] }}</span>
+                            </td>
+
+                            <td>
+                                <span class="badge bg-warning text-dark">{{ ward[9] }}</span>
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="10" class="text-center empty-state">
+                                <i class="bi bi-building fs-2 d-block mb-2"></i>
+                                No ward records found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- BED DIRECTORY -->
+
+    <div class="main-card">
+
+        <div class="card-heading d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <h5>
+                <i class="bi bi-grid-3x3-gap me-2"></i>Bed Directory
+            </h5>
+
+            <span class="badge bg-light text-primary px-3 py-2">
+                Bed Availability
+            </span>
+        </div>
+
+        <div class="card-body p-3">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Bed ID</th>
+                            <th>Ward ID</th>
+                            <th>Ward Name</th>
+                            <th>Bed Number</th>
+                            <th>Bed Type</th>
+                            <th>Bed Status</th>
+                            <th>Change Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for bed in beds %}
+
+                        <tr>
+
+                            <td class="fw-bold">#{{ bed[0] }}</td>
+
+                            <td>{{ bed[1] }}</td>
+
+                            <td class="fw-semibold">{{ bed[2] }}</td>
+
+                            <td>{{ bed[3] }}</td>
+
+                            <td>{{ bed[4] }}</td>
+
+                            <td>
+
+                                {% if bed[5] == 'AVAILABLE' %}
+
+                                    <span class="badge bg-success">
+                                        <i class="bi bi-check-circle me-1"></i>Available
+                                    </span>
+
+                                {% elif bed[5] == 'OCCUPIED' %}
+
+                                    <span class="badge bg-danger">
+                                        <i class="bi bi-person-fill me-1"></i>Occupied
+                                    </span>
+
+                                {% elif bed[5] == 'MAINTENANCE' %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        <i class="bi bi-tools me-1"></i>Maintenance
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-secondary">{{ bed[5] }}</span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if bed[5] == 'OCCUPIED' %}
+
+                                    <span class="text-muted small">
+                                        Managed through admission
+                                    </span>
+
+                                {% else %}
+
+                                    <form method="POST"
+                                          action="/beds/status/{{ bed[0] }}"
+                                          class="d-flex gap-2 align-items-center">
+
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                        <select name="bed_status"
+                                                class="form-select form-select-sm"
+                                                style="min-width:125px;">
+
+                                            <option value="AVAILABLE"
+                                                {% if bed[5] == 'AVAILABLE' %}selected{% endif %}>
+                                                Available
+                                            </option>
+
+                                            <option value="MAINTENANCE"
+                                                {% if bed[5] == 'MAINTENANCE' %}selected{% endif %}>
+                                                Maintenance
+                                            </option>
+
+                                        </select>
+
+                                        <button type="submit" class="btn btn-primary btn-sm">
+                                            <i class="bi bi-check-lg"></i>
+                                        </button>
+
+                                    </form>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="7" class="text-center empty-state">
+                                <i class="bi bi-grid fs-2 d-block mb-2"></i>
+                                No bed records found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    MediTrack Hospital Management System | Nisar Ahmad | CUI Sahiwal Campus
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

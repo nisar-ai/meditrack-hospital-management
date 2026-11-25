@@ -1,0 +1,488 @@
+
+/* =====================================================
+   MEDITRACK - HOSPITAL MANAGEMENT SYSTEM
+   Central Theme and Responsive Styles
+   ===================================================== */
+
+/* 1. GLOBAL SETTINGS */
+
+:root {
+    --primary: #12304a;
+    --primary-light: #1d4968;
+    --secondary: #0d9488;
+    --secondary-light: #14b8a6;
+    --background: #f4f7fb;
+    --surface: #ffffff;
+    --text: #263648;
+    --muted: #718096;
+    --border: #e4eaf1;
+    --success: #16a36a;
+    --danger: #dc5353;
+    --warning: #e9a23b;
+    --shadow: 0 5px 20px rgba(24, 48, 74, 0.07);
+    --radius: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    animation: pageFade 0.45s ease;
+}
+
+/* 2. PAGE ANIMATIONS */
+
+@keyframes pageFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes softPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.12);
+    }
+
+    50% {
+        box-shadow: 0 0 0 7px rgba(13, 148, 136, 0);
+    }
+}
+
+/* 3. NAVIGATION BAR */
+
+.navbar {
+    background: linear-gradient(
+        110deg,
+        var(--primary),
+        var(--primary-light)
+    ) !important;
+
+    padding: 13px 22px;
+    box-shadow: 0 4px 15px rgba(18, 48, 74, 0.15);
+}
+
+.navbar-brand {
+    color: #ffffff !important;
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: 0.4px;
+}
+
+.navbar .nav-link {
+    color: rgba(255, 255, 255, 0.82) !important;
+    font-weight: 550;
+    padding: 9px 13px !important;
+    border-radius: 8px;
+    transition: 0.25s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateY(-2px);
+}
+
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+}
+
+/* 4. MAIN PAGE CONTAINER */
+
+.container,
+.container-fluid {
+    padding-top: 24px;
+    padding-bottom: 30px;
+}
+
+.page-header {
+    margin-bottom: 25px;
+    animation: pageFade 0.5s ease;
+}
+
+.page-header h1,
+.page-header h2,
+h1.page-title,
+h2.page-title {
+    color: var(--primary);
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.page-header p,
+.subtitle {
+    color: var(--muted);
+}
+
+/* 5. CARDS */
+
+.card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    animation: cardAppear 0.55s ease both;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(24, 48, 74, 0.11);
+}
+
+.card-header {
+    background: #ffffff;
+    color: var(--primary);
+    font-weight: 700;
+    border-bottom: 1px solid var(--border);
+    padding: 16px 20px;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+/* 6. DASHBOARD STAT CARDS */
+
+.stat-card {
+    border: none;
+    border-radius: 16px;
+    color: #ffffff;
+    padding: 22px;
+    min-height: 145px;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    animation: cardAppear 0.6s ease both;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 13px 28px rgba(18, 48, 74, 0.17);
+}
+
+.stat-card h6 {
+    font-size: 13px;
+    font-weight: 650;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.stat-card h2,
+.stat-card h3 {
+    font-size: 29px;
+    font-weight: 800;
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+.stat-card .stat-icon {
+    font-size: 30px;
+    opacity: 0.85;
+}
+
+.stat-primary {
+    background: linear-gradient(135deg, #17496c, #286c91);
+}
+
+.stat-teal {
+    background: linear-gradient(135deg, #087f78, #16b3a4);
+}
+
+.stat-purple {
+    background: linear-gradient(135deg, #6553a8, #8b75d1);
+}
+
+.stat-orange {
+    background: linear-gradient(135deg, #bd7228, #e6a34c);
+}
+
+.stat-red {
+    background: linear-gradient(135deg, #b94355, #e36b78);
+}
+
+.stat-green {
+    background: linear-gradient(135deg, #17784e, #36a879);
+}
+
+/* 7. BUTTONS */
+
+.btn {
+    border-radius: 9px;
+    font-weight: 600;
+    padding: 9px 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.10);
+}
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background: var(--primary-light);
+    border-color: var(--primary-light);
+}
+
+.btn-success {
+    background: var(--secondary);
+    border-color: var(--secondary);
+}
+
+.btn-success:hover {
+    background: #087c73;
+    border-color: #087c73;
+}
+
+.btn-danger {
+    background: var(--danger);
+    border-color: var(--danger);
+}
+
+.btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+/* 8. FORMS */
+
+.form-control,
+.form-select {
+    border: 1px solid #dce4ed;
+    border-radius: 9px;
+    padding: 10px 13px;
+    color: var(--text);
+    background-color: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.13);
+}
+
+.form-label {
+    font-weight: 650;
+    color: var(--primary);
+    margin-bottom: 7px;
+}
+
+/* 9. TABLES */
+
+.table-responsive {
+    border-radius: 12px;
+}
+
+.table {
+    margin-bottom: 0;
+    vertical-align: middle;
+    background: #ffffff;
+}
+
+.table thead th {
+    background: #edf3f8;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 13px 12px;
+    border-color: #edf1f5;
+    color: var(--text);
+}
+
+.table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background: #f0f8f8;
+}
+
+/* 10. BADGES AND STATUS LABELS */
+
+.badge {
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* 11. ALERTS */
+
+.alert {
+    border: none;
+    border-radius: 10px;
+    padding: 13px 17px;
+    animation: pageFade 0.35s ease;
+}
+
+/* 12. SEARCH BAR */
+
+.search-box {
+    max-width: 450px;
+    width: 100%;
+}
+
+.search-box .form-control {
+    border-radius: 9px 0 0 9px;
+}
+
+.search-box .btn {
+    border-radius: 0 9px 9px 0;
+}
+
+/* 13. BACK BUTTON */
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 650;
+    margin-bottom: 18px;
+    transition: 0.2s ease;
+}
+
+.back-btn:hover {
+    color: var(--secondary);
+    transform: translateX(-4px);
+}
+
+/* 14. MODALS */
+
+.modal-content {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    background: var(--primary);
+    color: #ffffff;
+    border-radius: 15px 15px 0 0;
+}
+
+.modal-header .btn-close {
+    filter: brightness(0) invert(1);
+}
+
+/* 15. LINKS */
+
+a {
+    transition: color 0.2s ease;
+}
+
+/* 16. FOOTER */
+
+footer {
+    color: var(--muted);
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+}
+
+/* 17. RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+    .container,
+    .container-fluid {
+        padding-top: 16px;
+    }
+
+    .navbar {
+        padding: 11px 14px;
+    }
+
+    .navbar-brand {
+        font-size: 19px;
+    }
+
+    .stat-card {
+        min-height: 120px;
+        padding: 17px;
+    }
+
+    .stat-card h2,
+    .stat-card h3 {
+        font-size: 24px;
+    }
+
+    .card-body {
+        padding: 15px;
+    }
+
+    .table {
+        font-size: 13px;
+    }
+
+    .btn {
+        padding: 8px 12px;
+    }
+}
+
+/* 18. ACCESSIBILITY: REDUCE MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

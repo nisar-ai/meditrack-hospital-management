@@ -1,0 +1,1105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediTrack | Hospital Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <style>
+
+        /* =========================================
+           1. GLOBAL DESIGN
+        ========================================= */
+
+        :root {
+            --navy: #102f49;
+            --navy-light: #194968;
+            --teal: #0d9488;
+            --background: #f3f7fb;
+            --text: #25384b;
+            --muted: #718096;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* =========================================
+           2. NAVIGATION BAR
+        ========================================= */
+
+        .navbar {
+            background: linear-gradient(110deg, #102f49, #075985);
+            padding: 13px 22px;
+            box-shadow: 0 5px 20px rgba(16, 47, 73, 0.15);
+        }
+
+        .navbar-brand {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: white;
+            color: #075985;
+            margin-right: 8px;
+        }
+
+        .navbar .nav-link {
+            color: rgba(255,255,255,0.82) !important;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 9px 12px !important;
+            border-radius: 8px;
+            transition: 0.25s ease;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link.active {
+            color: white !important;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .navbar .nav-link:hover {
+            transform: translateY(-2px);
+        }
+
+        .user-info {
+            line-height: 1.4;
+            font-size: 13px;
+        }
+
+        .logout-btn {
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        /* =========================================
+           3. MAIN CONTAINER
+        ========================================= */
+
+        .main-container {
+            padding: 28px 30px;
+            max-width: 1700px;
+            margin: auto;
+        }
+
+        /* =========================================
+           4. WELCOME BANNER
+        ========================================= */
+
+        .welcome-banner {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(115deg, #075985, #078caa, #0d9488);
+            color: white;
+            border-radius: 19px;
+            padding: 32px;
+            box-shadow: 0 9px 28px rgba(7, 89, 133, 0.17);
+            animation: slideUp 0.6s ease;
+        }
+
+        .welcome-banner::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            right: 70px;
+            top: -130px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.07);
+        }
+
+        .welcome-banner h2 {
+            font-weight: 800;
+            font-size: 29px;
+        }
+
+        .welcome-banner p {
+            color: rgba(255,255,255,0.88);
+        }
+
+        .welcome-icon {
+            font-size: 82px;
+            opacity: 0.85;
+        }
+
+        .welcome-label {
+            display: inline-block;
+            background: rgba(255,255,255,0.17);
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        /* =========================================
+           5. NAVIGATION BUTTONS
+        ========================================= */
+
+        .back-top {
+            border-radius: 9px;
+            font-weight: 600;
+            padding: 8px 14px;
+            transition: 0.25s;
+        }
+
+        .back-top:hover {
+            transform: translateX(-3px);
+        }
+
+        /* =========================================
+           6. SECTION HEADINGS
+        ========================================= */
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--navy);
+            font-weight: 800;
+            font-size: 20px;
+            margin-bottom: 19px;
+        }
+
+        .section-heading i {
+            color: var(--teal);
+            font-size: 23px;
+        }
+
+        /* =========================================
+           7. STATISTICS CARDS
+        ========================================= */
+
+        .dashboard-card {
+            position: relative;
+            overflow: hidden;
+            background: white;
+            border: 1px solid #e8eef4;
+            border-radius: 15px;
+            padding: 20px;
+            height: 100%;
+            box-shadow: 0 4px 16px rgba(20, 50, 75, 0.045);
+            transition: 0.3s ease;
+            animation: slideUp 0.65s ease both;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 26px rgba(20, 50, 75, 0.11);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-title {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 750;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 21px;
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: 800;
+            margin-top: 13px;
+            color: var(--navy);
+            overflow-wrap: anywhere;
+        }
+
+        .stat-description {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .icon-blue {
+            background: #e8f1ff;
+            color: #3575ca;
+        }
+
+        .icon-green {
+            background: #e4f8ef;
+            color: #15965d;
+        }
+
+        .icon-teal {
+            background: #ddf7f4;
+            color: #0d9488;
+        }
+
+        .icon-orange {
+            background: #fff2df;
+            color: #dc8a20;
+        }
+
+        .icon-red {
+            background: #ffe9e9;
+            color: #d64c59;
+        }
+
+        .icon-purple {
+            background: #f0eaff;
+            color: #7956c8;
+        }
+
+        .icon-cyan {
+            background: #e2f7fc;
+            color: #1595b7;
+        }
+
+        /* =========================================
+           8. MODULE CARDS
+        ========================================= */
+
+        .module-card {
+            background: white;
+            border: 1px solid #e8eef4;
+            border-radius: 15px;
+            padding: 22px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 16px rgba(20, 50, 75, 0.045);
+            transition: 0.3s ease;
+            animation: slideUp 0.7s ease both;
+        }
+
+        .module-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 13px 27px rgba(20, 50, 75, 0.11);
+            border-color: #c7e6e3;
+        }
+
+        .module-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: #e7f5f5;
+            color: #0d9488;
+            font-size: 26px;
+            margin-bottom: 17px;
+            transition: 0.3s;
+        }
+
+        .module-card:hover .module-icon {
+            transform: scale(1.08);
+            background: #d7f1ed;
+        }
+
+        .module-card h5 {
+            color: var(--navy);
+            font-weight: 750;
+            font-size: 17px;
+        }
+
+        .module-card p {
+            color: var(--muted);
+            font-size: 13px;
+            flex-grow: 1;
+            min-height: 40px;
+        }
+
+        .module-card a {
+            text-decoration: none;
+        }
+
+        .module-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 650;
+            padding: 10px 13px;
+            transition: 0.25s ease;
+        }
+
+        .module-btn:hover {
+            background: var(--teal);
+            color: white;
+            transform: translateX(3px);
+        }
+
+        /* =========================================
+           9. FLASH MESSAGES
+        ========================================= */
+
+        .alert {
+            border: none;
+            border-radius: 11px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+
+        /* =========================================
+           10. FOOTER
+        ========================================= */
+
+        .footer {
+            background: white;
+            border-top: 1px solid #e7edf3;
+            color: #718096;
+            text-align: center;
+            padding: 24px;
+            margin-top: 35px;
+            font-size: 13px;
+        }
+
+        .footer strong {
+            color: var(--navy);
+        }
+
+        /* =========================================
+           11. RESPONSIVE DESIGN
+        ========================================= */
+
+        @media (max-width: 991px) {
+
+            .navbar-nav {
+                padding-top: 12px;
+            }
+
+            .user-info {
+                text-align: left !important;
+            }
+
+            .main-container {
+                padding: 20px 16px;
+            }
+
+            .welcome-banner {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 576px) {
+
+            .welcome-banner h2 {
+                font-size: 23px;
+            }
+
+            .welcome-icon {
+                font-size: 55px;
+            }
+
+            .stat-number {
+                font-size: 25px;
+            }
+
+            .section-heading {
+                font-size: 18px;
+            }
+
+            .main-container {
+                padding: 16px 12px;
+            }
+        }
+
+        /* =========================================
+           12. ACCESSIBILITY
+        ========================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+{% set role = session.get('role', '').upper() %}
+
+<!-- =========================================
+     NAVIGATION BAR
+========================================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+    <div class="container-fluid px-lg-4">
+
+        <a class="navbar-brand" href="{{ url_for('home') }}">
+            <span class="brand-mark">
+                <i class="bi bi-hospital"></i>
+            </span>
+            MediTrack
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav me-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="{{ url_for('home') }}">
+                        <i class="bi bi-house-door"></i> Dashboard
+                    </a>
+                </li>
+
+                {% if role in ['ADMIN', 'RECEPTIONIST'] %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('patients') }}">Patients</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('doctors') }}">Doctors</a>
+                </li>
+                {% endif %}
+
+                {% if role in ['ADMIN', 'RECEPTIONIST', 'DOCTOR'] %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('appointments') }}">Appointments</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('visits') }}">Visits</a>
+                </li>
+                {% endif %}
+
+                {% if role in ['ADMIN', 'DOCTOR', 'PHARMACIST'] %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('prescriptions') }}">Prescriptions</a>
+                </li>
+                {% endif %}
+
+                {% if role in ['ADMIN', 'PHARMACIST'] %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('medicines') }}">Medicines</a>
+                </li>
+                {% endif %}
+
+                {% if role in ['ADMIN', 'RECEPTIONIST'] %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('wards') }}">Wards</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('admissions') }}">Admissions</a>
+                </li>
+                {% endif %}
+
+                {% if role in ['ADMIN', 'ACCOUNTANT'] %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('billing') }}">Billing</a>
+                </li>
+                {% endif %}
+
+                {% if role == 'ADMIN' %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('users') }}">Users</a>
+                </li>
+                {% endif %}
+
+            </ul>
+
+            <div class="d-flex align-items-center text-white gap-3 flex-wrap">
+
+                <div class="user-info text-end">
+                    <strong>{{ session.get('full_name', 'User') }}</strong>
+                    <br>
+                    <small>{{ role }}</small>
+                </div>
+
+                <a href="{{ url_for('logout') }}"
+                   class="btn btn-outline-light btn-sm logout-btn">
+
+                    <i class="bi bi-box-arrow-right"></i> Logout
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================================
+     MAIN DASHBOARD
+========================================= -->
+
+<main class="main-container">
+
+    <!-- WELCOME BANNER -->
+
+    <div class="welcome-banner mb-4">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-8">
+
+                <span class="welcome-label">
+                    <i class="bi bi-heart-pulse"></i>
+                    HOSPITAL MANAGEMENT SYSTEM
+                </span>
+
+                <h2>
+                    Welcome to MediTrack
+                </h2>
+
+                <p class="mb-2">
+                    Your centralized hospital management dashboard.
+                    Monitor hospital activities and manage services efficiently.
+                </p>
+
+                <strong>Nisar Ahmad | CUI Sahiwal Campus</strong>
+
+            </div>
+
+            <div class="col-md-4 text-md-end text-center mt-3 mt-md-0">
+
+                <i class="bi bi-hospital welcome-icon"></i>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BACK NAVIGATION -->
+
+    <div class="mb-4">
+
+        <button type="button"
+                class="btn btn-outline-secondary btn-sm back-top"
+                onclick="goBack()">
+
+            <i class="bi bi-arrow-left"></i> Go Back
+
+        </button>
+
+        <a href="{{ url_for('home') }}"
+           class="btn btn-outline-primary btn-sm back-top">
+
+            <i class="bi bi-house"></i> Dashboard Home
+
+        </a>
+
+    </div>
+
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div class="alert alert-{{ category }} alert-dismissible fade show">
+
+                    {{ message }}
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert">
+                    </button>
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- STATISTICS -->
+
+    <h4 class="section-heading">
+        <i class="bi bi-bar-chart-line"></i>
+        Hospital Overview
+    </h4>
+
+    <div class="row g-4 mb-5">
+
+        <!-- TOTAL PATIENTS -->
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="dashboard-card">
+                <div class="stat-top">
+                    <span class="stat-title">Total Patients</span>
+                    <span class="stat-icon icon-blue">
+                        <i class="bi bi-people"></i>
+                    </span>
+                </div>
+
+                <div class="stat-number">{{ total_patients }}</div>
+                <div class="stat-description">Registered patients</div>
+            </div>
+        </div>
+
+        <!-- DOCTORS -->
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="dashboard-card">
+                <div class="stat-top">
+                    <span class="stat-title">Active Doctors</span>
+                    <span class="stat-icon icon-green">
+                        <i class="bi bi-person-badge"></i>
+                    </span>
+                </div>
+
+                <div class="stat-number">{{ total_doctors }}</div>
+                <div class="stat-description">Hospital doctors</div>
+            </div>
+        </div>
+
+        <!-- APPOINTMENTS -->
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="dashboard-card">
+                <div class="stat-top">
+                    <span class="stat-title">Appointments</span>
+                    <span class="stat-icon icon-teal">
+                        <i class="bi bi-calendar-check"></i>
+                    </span>
+                </div>
+
+                <div class="stat-number">{{ total_appointments }}</div>
+                <div class="stat-description">Patient appointments</div>
+            </div>
+        </div>
+
+        <!-- PENDING APPOINTMENTS -->
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="dashboard-card">
+                <div class="stat-top">
+                    <span class="stat-title">Pending Appointments</span>
+                    <span class="stat-icon icon-orange">
+                        <i class="bi bi-clock-history"></i>
+                    </span>
+                </div>
+
+                <div class="stat-number">{{ pending_appointments }}</div>
+                <div class="stat-description">Awaiting action</div>
+            </div>
+        </div>
+
+        <!-- ADMISSIONS -->
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="dashboard-card">
+                <div class="stat-top">
+                    <span class="stat-title">Current Admissions</span>
+                    <span class="stat-icon icon-red">
+                        <i class="bi bi-hospital"></i>
+                    </span>
+                </div>
+
+                <div class="stat-number">{{ total_admissions }}</div>
+                <div class="stat-description">Hospital admissions</div>
+            </div>
+        </div>
+
+        <!-- MEDICINES -->
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="dashboard-card">
+                <div class="stat-top">
+                    <span class="stat-title">Active Medicines</span>
+                    <span class="stat-icon icon-purple">
+                        <i class="bi bi-capsule"></i>
+                    </span>
+                </div>
+
+                <div class="stat-number">{{ total_medicines }}</div>
+                <div class="stat-description">Medicine inventory</div>
+            </div>
+        </div>
+
+        <!-- INVOICES -->
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="dashboard-card">
+                <div class="stat-top">
+                    <span class="stat-title">Total Invoices</span>
+                    <span class="stat-icon icon-cyan">
+                        <i class="bi bi-receipt"></i>
+                    </span>
+                </div>
+
+                <div class="stat-number">{{ total_invoices }}</div>
+                <div class="stat-description">Generated invoices</div>
+            </div>
+        </div>
+
+        <!-- REVENUE -->
+
+        {% if role in ['ADMIN', 'ACCOUNTANT'] %}
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="dashboard-card">
+                <div class="stat-top">
+                    <span class="stat-title">Payments Received</span>
+                    <span class="stat-icon icon-green">
+                        <i class="bi bi-currency-exchange"></i>
+                    </span>
+                </div>
+
+                <div class="stat-number">
+                    Rs. {{ "%.2f"|format(total_revenue|float) }}
+                </div>
+
+                <div class="stat-description">Total payments received</div>
+            </div>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- HOSPITAL MODULES -->
+
+    <h4 class="section-heading">
+        <i class="bi bi-grid"></i>
+        Hospital Modules
+    </h4>
+
+    <div class="row g-4">
+
+        {% if role in ['ADMIN', 'RECEPTIONIST'] %}
+
+        <!-- PATIENTS -->
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="module-card">
+                <i class="bi bi-people module-icon"></i>
+
+                <h5>Patients</h5>
+
+                <p>Register and manage patient records and personal information.</p>
+
+                <a href="{{ url_for('patients') }}" class="btn module-btn">
+                    Open Patients <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- DOCTORS -->
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="module-card">
+                <i class="bi bi-person-badge module-icon"></i>
+
+                <h5>Doctors</h5>
+
+                <p>View and manage doctor information and availability.</p>
+
+                <a href="{{ url_for('doctors') }}" class="btn module-btn">
+                    Open Doctors <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        {% endif %}
+
+
+        {% if role in ['ADMIN', 'RECEPTIONIST', 'DOCTOR'] %}
+
+        <!-- APPOINTMENTS -->
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="module-card">
+                <i class="bi bi-calendar-check module-icon"></i>
+
+                <h5>Appointments</h5>
+
+                <p>Schedule and manage patient appointments.</p>
+
+                <a href="{{ url_for('appointments') }}" class="btn module-btn">
+                    Open Appointments <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- VISITS -->
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="module-card">
+                <i class="bi bi-clipboard2-pulse module-icon"></i>
+
+                <h5>Visits</h5>
+
+                <p>Manage patient visits and medical records.</p>
+
+                <a href="{{ url_for('visits') }}" class="btn module-btn">
+                    Open Visits <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        {% endif %}
+
+
+        {% if role in ['ADMIN', 'DOCTOR', 'PHARMACIST'] %}
+
+        <!-- PRESCRIPTIONS -->
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="module-card">
+                <i class="bi bi-prescription2 module-icon"></i>
+
+                <h5>Prescriptions</h5>
+
+                <p>View and manage patient prescriptions.</p>
+
+                <a href="{{ url_for('prescriptions') }}" class="btn module-btn">
+                    Open Prescriptions <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        {% endif %}
+
+
+        {% if role in ['ADMIN', 'PHARMACIST'] %}
+
+        <!-- MEDICINES -->
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="module-card">
+                <i class="bi bi-capsule module-icon"></i>
+
+                <h5>Medicines</h5>
+
+                <p>Manage medicine stock and inventory.</p>
+
+                <a href="{{ url_for('medicines') }}" class="btn module-btn">
+                    Open Medicines <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        {% endif %}
+
+
+        {% if role in ['ADMIN', 'RECEPTIONIST'] %}
+
+        <!-- WARDS -->
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="module-card">
+                <i class="bi bi-hospital module-icon"></i>
+
+                <h5>Wards</h5>
+
+                <p>Manage hospital wards and bed availability.</p>
+
+                <a href="{{ url_for('wards') }}" class="btn module-btn">
+                    Open Wards <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- ADMISSIONS -->
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="module-card">
+                <i class="bi bi-building-add module-icon"></i>
+
+                <h5>Admissions</h5>
+
+                <p>Manage patient hospital admissions.</p>
+
+                <a href="{{ url_for('admissions') }}" class="btn module-btn">
+                    Open Admissions <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        {% endif %}
+
+
+        {% if role in ['ADMIN', 'ACCOUNTANT'] %}
+
+        <!-- BILLING -->
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="module-card">
+                <i class="bi bi-receipt module-icon"></i>
+
+                <h5>Billing</h5>
+
+                <p>Manage invoices, payments and hospital billing.</p>
+
+                <a href="{{ url_for('billing') }}" class="btn module-btn">
+                    Open Billing <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        {% endif %}
+
+
+        {% if role == 'ADMIN' %}
+
+        <!-- USERS -->
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="module-card">
+                <i class="bi bi-person-gear module-icon"></i>
+
+                <h5>User Management</h5>
+
+                <p>Create and manage hospital system accounts.</p>
+
+                <a href="{{ url_for('users') }}" class="btn module-btn">
+                    Manage Users <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</main>
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer class="footer">
+
+    <p class="mb-1">
+        <strong>MediTrack Hospital Management System</strong>
+    </p>
+
+    <div>Nisar Ahmad | CUI Sahiwal Campus</div>
+
+    <small>
+        Academic Project | Oracle Database 21c | Python Flask
+    </small>
+
+</footer>
+
+
+<!-- BOOTSTRAP JAVASCRIPT -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+    function goBack() {
+
+        if (
+            document.referrer &&
+            new URL(document.referrer).origin === window.location.origin
+        ) {
+
+            window.history.back();
+
+        } else {
+
+            window.location.href = "{{ url_for('home') }}";
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>

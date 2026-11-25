@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - MediTrack Hospital Management System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #102a43;
+            --blue: #176b87;
+            --teal: #159a9c;
+            --text: #243247;
+            --muted: #718096;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f1f6fa;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            overflow-x: hidden;
+        }
+
+        .background-shape {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(1px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .shape-one {
+            width: 430px;
+            height: 430px;
+            background: rgba(21, 154, 156, .09);
+            top: -170px;
+            right: -100px;
+        }
+
+        .shape-two {
+            width: 360px;
+            height: 360px;
+            background: rgba(23, 107, 135, .08);
+            bottom: -150px;
+            left: -100px;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            min-height: 590px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 22px 65px rgba(16, 42, 67, .13);
+            animation: appear .6s ease both;
+        }
+
+        .brand-panel {
+            position: relative;
+            padding: 55px 45px;
+            color: white;
+            background: linear-gradient(145deg, #102a43, #176b87 70%, #159a9c);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .brand-panel::before,
+        .brand-panel::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 50%;
+        }
+
+        .brand-panel::before {
+            width: 350px;
+            height: 350px;
+            right: -150px;
+            top: -120px;
+        }
+
+        .brand-panel::after {
+            width: 270px;
+            height: 270px;
+            left: -120px;
+            bottom: -100px;
+        }
+
+        .brand-content,
+        .brand-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            font-size: 28px;
+            font-weight: 850;
+            letter-spacing: -.7px;
+        }
+
+        .logo-icon {
+            width: 51px;
+            height: 51px;
+            display: grid;
+            place-items: center;
+            background: rgba(255,255,255,.16);
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 15px;
+            font-size: 27px;
+        }
+
+        .brand-heading {
+            margin-top: 75px;
+            font-size: 34px;
+            line-height: 1.25;
+            font-weight: 800;
+        }
+
+        .brand-description {
+            margin-top: 17px;
+            color: rgba(255,255,255,.78);
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 370px;
+        }
+
+        .feature-list {
+            margin-top: 35px;
+            display: grid;
+            gap: 17px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: rgba(255,255,255,.92);
+        }
+
+        .feature-icon {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            background: rgba(255,255,255,.13);
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .brand-footer {
+            font-size: 11px;
+            color: rgba(255,255,255,.65);
+        }
+
+        .login-panel {
+            padding: 55px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .mobile-logo {
+            display: none;
+        }
+
+        .welcome-label {
+            color: var(--teal);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .login-title {
+            color: var(--navy);
+            font-size: 30px;
+            font-weight: 850;
+            margin-bottom: 8px;
+        }
+
+        .login-subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+
+        .form-label {
+            color: #31475e;
+            font-size: 12px;
+            font-weight: 750;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            height: 49px;
+            border: 1px solid #dce5ee;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 13px;
+        }
+
+        .form-control:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 .2rem rgba(21,154,156,.12);
+        }
+
+        .input-group .form-control {
+            border-radius: 10px 0 0 10px;
+        }
+
+        .input-group .btn {
+            border: 1px solid #dce5ee;
+            border-left: 0;
+            border-radius: 0 10px 10px 0;
+            background: #f7fafc;
+            color: #60758a;
+            padding: 0 15px;
+        }
+
+        .login-button {
+            width: 100%;
+            min-height: 49px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(100deg, var(--blue), var(--teal));
+            color: white;
+            font-size: 14px;
+            font-weight: 800;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .login-button:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 9px 20px rgba(21,154,156,.23);
+        }
+
+        .security-message {
+            margin-top: 25px;
+            padding: 13px;
+            border-radius: 10px;
+            background: #f1f8f5;
+            color: #286344;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .security-message i {
+            font-size: 15px;
+            margin-right: 5px;
+        }
+
+        .alert {
+            border: 0;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+
+        .login-footer {
+            margin-top: 35px;
+            color: #98a5b5;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 16px;
+            }
+
+            .login-wrapper {
+                max-width: 480px;
+                min-height: auto;
+                grid-template-columns: 1fr;
+            }
+
+            .brand-panel {
+                display: none;
+            }
+
+            .login-panel {
+                padding: 40px 30px;
+            }
+
+            .mobile-logo {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                color: var(--navy);
+                font-size: 23px;
+                font-weight: 850;
+                margin-bottom: 35px;
+            }
+
+            .mobile-logo i {
+                color: var(--teal);
+                font-size: 29px;
+            }
+
+            .login-title {
+                font-size: 27px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .login-panel {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="background-shape shape-one"></div>
+<div class="background-shape shape-two"></div>
+
+<div class="login-wrapper">
+
+    <!-- LEFT BRAND PANEL -->
+
+    <div class="brand-panel">
+
+        <div class="brand-content">
+
+            <div class="brand-logo">
+                <div class="logo-icon">
+                    <i class="bi bi-hospital"></i>
+                </div>
+                MediTrack
+            </div>
+
+            <h1 class="brand-heading">
+                Smarter Hospital
+                <br>
+                Management.
+            </h1>
+
+            <p class="brand-description">
+                A centralized hospital management platform designed
+                to make patient care, medical records, appointments,
+                and hospital operations easier to manage.
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="bi bi-person-heart"></i>
+                    </div>
+                    Patient and doctor management
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="bi bi-calendar-check"></i>
+                    </div>
+                    Appointment and visit tracking
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="bi bi-capsule"></i>
+                    </div>
+                    Prescriptions and medicine inventory
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="bi bi-receipt"></i>
+                    </div>
+                    Billing and payment management
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="brand-footer">
+            MediTrack Hospital Management System
+        </div>
+
+    </div>
+
+    <!-- RIGHT LOGIN PANEL -->
+
+    <div class="login-panel">
+
+        <div class="mobile-logo">
+            <i class="bi bi-hospital"></i>
+            MediTrack
+        </div>
+
+        <div class="welcome-label">
+            Secure Staff Portal
+        </div>
+
+        <h2 class="login-title">
+            Welcome Back!
+        </h2>
+
+        <p class="login-subtitle">
+            Sign in to access your hospital management dashboard.
+        </p>
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm" role="alert">
+                    <i class="bi bi-info-circle me-1"></i>
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <!-- LOGIN FORM -->
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="mb-4">
+
+                <label for="username" class="form-label">
+                    Username
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="username"
+                       name="username"
+                       placeholder="Enter your username"
+                       value="{{ request.form.get('username', '') }}"
+                       autocomplete="username"
+                       required
+                       autofocus>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label for="password" class="form-label">
+                    Password
+                </label>
+
+                <div class="input-group">
+
+                    <input type="password"
+                           class="form-control"
+                           id="password"
+                           name="password"
+                           placeholder="Enter your password"
+                           autocomplete="current-password"
+                           required>
+
+                    <button class="btn"
+                            type="button"
+                            onclick="togglePassword()"
+                            aria-label="Show or hide password">
+
+                        <i class="bi bi-eye" id="passwordIcon"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button type="submit" class="login-button">
+                Sign In
+                <i class="bi bi-arrow-right ms-2"></i>
+            </button>
+
+        </form>
+
+        <div class="security-message">
+            <i class="bi bi-shield-lock-fill"></i>
+            Your account is protected by secure authentication.
+            Please do not share your login credentials with anyone.
+        </div>
+
+        <div class="login-footer">
+            MediTrack Hospital Management System
+            <br>
+            Nisar Ahmad | CUI Sahiwal Campus
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+    function togglePassword() {
+
+        const password = document.getElementById("password");
+        const icon = document.getElementById("passwordIcon");
+
+        if (password.type === "password") {
+
+            password.type = "text";
+            icon.classList.remove("bi-eye");
+            icon.classList.add("bi-eye-slash");
+
+        } else {
+
+            password.type = "password";
+            icon.classList.remove("bi-eye-slash");
+            icon.classList.add("bi-eye");
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>
